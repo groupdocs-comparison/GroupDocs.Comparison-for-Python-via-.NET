@@ -8,7 +8,7 @@ def get_changes_coordinates():
         options.calculate_coordinates = True
         comparer.compare(options)
         for change in comparer.get_changes():
-            print(f"Type: {change.type}, X: {change.box.x}, Y: {change.box.y}, Text: {change.text}")
+            print(f"Type: {change.type.name}, X: {change.box.x}, Y: {change.box.y}, Text: {change.text}")
 
 if __name__ == "__main__":
     get_changes_coordinates()

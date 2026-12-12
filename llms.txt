@@ -15,7 +15,7 @@ This repo also ships a detailed `AGENTS.md` (the same reference bundled inside t
 
 ## Examples
 
-- [Examples folder](https://github.com/groupdocs-comparison/GroupDocs.Comparison-for-Python-via-.NET/tree/master/Examples): quick_start, basic_usage, advanced_usage, and developer-guide Python examples
+- [Examples folder](https://github.com/groupdocs-comparison/GroupDocs.Comparison-for-Python-via-.NET/tree/master/Examples): the Python examples of the docs, by page (getting-started, developer-guide, product-overview, licensing), each folder with its sample files
 - [AGENTS.md](https://github.com/groupdocs-comparison/GroupDocs.Comparison-for-Python-via-.NET/blob/master/AGENTS.md): AI-agent reference bundled inside the wheel — imports, quick start, API surface, troubleshooting
 - [AI agents and LLM integration](https://docs.groupdocs.com/comparison/python-net/agents-and-llm-integration/): using the API from Claude Code, Cursor, and other AI assistants
 - [How-to articles (blog)](https://blog.groupdocs.com/categories/groupdocs.comparison-product-family/): task-oriented tutorials for comparing Word, PDF, Excel, PowerPoint and other documents across platforms

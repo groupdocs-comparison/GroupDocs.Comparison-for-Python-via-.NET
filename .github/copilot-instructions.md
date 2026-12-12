@@ -40,10 +40,10 @@ Or auto-apply via `export GROUPDOCS_LIC_PATH="path/to/license.lic"`. Free tempor
 ## Common pitfalls
 
 - **Package name vs import:** install `groupdocs-comparison-net`, but import from `groupdocs.comparison`.
-- **Native deps on Linux/macOS:** `apt install libgdiplus libfontconfig1 ttf-mscorefonts-installer` (Linux) / `brew install mono-libgdiplus` (macOS). Windows needs nothing extra.
+- **System packages on Linux/macOS:** Linux needs ICU and fontconfig (`apt install libicu-dev libfontconfig1`; without ICU the process exits with code 134), `libgdiplus` for images, OCR, presentations, DXF drawings and HTML previews, and the Microsoft core fonts (`ttf-mscorefonts-installer`) to compare PDFs. macOS needs `brew install mono-libgdiplus` for the same formats. Windows needs nothing extra.
 - **Properties are `snake_case`** (auto-mapped to .NET PascalCase); enums are case-insensitive (`FileType.DOCX`).
 - **Use a `with` block** so native resources are released (or call `dispose()`).
-- Without a license, output carries an evaluation watermark and is capped at the first two pages.
+- Without a license, only the first 2 pages of a document are compared, the result starts with a "Created with evaluation version of GroupDocs.Comparison" line, and Excel spreadsheets cannot be compared.
 
 ## SDK, not Cloud or MCP
 

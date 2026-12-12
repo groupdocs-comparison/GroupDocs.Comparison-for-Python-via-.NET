@@ -1,19 +1,16 @@
 FROM python:3.13-slim
 
-# System dependencies:
-#   libicu-dev  - required by the .NET runtime
-#   libgdiplus  - required for image comparison code paths (System.Drawing)
-#   ttf-mscorefonts-installer - provides Arial and other MS core fonts used during rendering
-#   fontconfig  - font cache management
-RUN echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections \
-    && sed -i 's/^Components: main$/Components: main contrib/' /etc/apt/sources.list.d/debian.sources 2>/dev/null \
-    || sed -i 's/main$/main contrib/' /etc/apt/sources.list \
-    ; apt-get update -qq \
-    && apt-get install -y --no-install-recommends \
-        libicu-dev \
-        libgdiplus \
-        fontconfig \
-        ttf-mscorefonts-installer \
+# System packages the examples need on Linux, as measured for this release
+# (config `linux_packages`). libicu-dev is what the .NET runtime itself needs.
+# ttf-mscorefonts-installer (Microsoft core fonts) is in Debian's contrib
+# component; its EULA is accepted non-interactively, and it downloads the
+# fonts over HTTPS, hence ca-certificates. fc-cache comes with fontconfig,
+# which --no-install-recommends leaves out.
+RUN sed -i '/^Components:/s/main/main contrib/' /etc/apt/sources.list.d/debian.sources \
+    && echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true \
+        | debconf-set-selections \
+    && apt-get update -qq \
+    && apt-get install -y --no-install-recommends libicu-dev libfontconfig1 libgdiplus ttf-mscorefonts-installer fontconfig ca-certificates \
     && fc-cache -f \
     && rm -rf /var/lib/apt/lists/*
 

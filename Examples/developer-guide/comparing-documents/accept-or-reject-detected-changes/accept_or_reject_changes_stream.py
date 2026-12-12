@@ -1,5 +1,5 @@
 from groupdocs.comparison import Comparer
-from groupdocs.comparison.options import ApplyChangeOptions
+from groupdocs.comparison.options import ApplyChangeOptions, CompareOptions
 from groupdocs.comparison.result import ComparisonAction
 
 def accept_or_reject_changes_stream():
@@ -7,10 +7,13 @@ def accept_or_reject_changes_stream():
          open("./target.docx", "rb") as target_stream:
         with Comparer(source_stream) as comparer:
             comparer.add(target_stream)
-            comparer.compare()
+            options = CompareOptions()
+            options.generate_summary_page = False
+            comparer.compare(compare_options=options)
             changes = comparer.get_changes()
-            if changes:
-                changes[0].comparison_action = ComparisonAction.REJECT
+            for change in changes:
+                reject = change.text in ("30", "45")
+                change.comparison_action = ComparisonAction.REJECT if reject else ComparisonAction.ACCEPT
             with open("./result.docx", "wb") as out_stream:
                 comparer.apply_changes(out_stream, ApplyChangeOptions(changes=changes))
 

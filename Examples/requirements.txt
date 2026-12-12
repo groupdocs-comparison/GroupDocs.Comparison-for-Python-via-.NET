@@ -1,2 +1,2 @@
-groupdocs-comparison-net==26.5.0
+groupdocs-comparison-net==26.12.0
 requests>=2.32.5
