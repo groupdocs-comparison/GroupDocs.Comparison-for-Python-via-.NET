@@ -65,6 +65,8 @@ Examples/developer-guide/comparing-documents/show-revisions/source.docx -text
 Examples/developer-guide/comparing-documents/show-revisions/target.docx -text
 Examples/developer-guide/comparing-documents/specify-file-type-manually/source.docx -text
 Examples/developer-guide/comparing-documents/specify-file-type-manually/target.docx -text
+Examples/developer-guide/comparing-documents/word-compare-options/source.docx -text
+Examples/developer-guide/comparing-documents/word-compare-options/target.docx -text
 Examples/developer-guide/comparing-documents/word-track-changes/source-with-revisions.docx -text
 Examples/developer-guide/comparing-documents/word-track-changes/target.docx -text
 Examples/developer-guide/generate-document-pages-preview/source.docx -text
