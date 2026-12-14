@@ -7,7 +7,7 @@ def load_text_from_string():
 
     with Comparer("source text", load_options) as comparer:
         comparer.add("target text", load_options)
-        comparer.compare("./result.docx")
+        comparer.compare()
         print("Result string:")
         print(comparer.get_result_string())
 

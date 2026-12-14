@@ -4,6 +4,10 @@ Examples/** linguist-documentation=false
 
 # Sample inputs are stored byte for byte (config inputs_as_binary): a binary file git
 # takes for text would otherwise get its line ends converted.
+Examples/_index/source.docx -text
+Examples/_index/target.docx -text
+Examples/agents-and-llm-integration/revision_a.docx -text
+Examples/agents-and-llm-integration/revision_b.docx -text
 Examples/developer-guide/compare-folders/SourceFolder/cheese.txt -text
 Examples/developer-guide/compare-folders/SourceFolder/coffee.txt -text
 Examples/developer-guide/compare-folders/SourceFolder/oil.txt -text

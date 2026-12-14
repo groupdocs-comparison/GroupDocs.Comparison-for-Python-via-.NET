@@ -125,8 +125,10 @@ examples = [
     "developer-guide/saving-results/set-document-metadata-on-save/set_user_defined_metadata.py",
     "developer-guide/saving-results/set-password-for-resultant-document/set_password_for_resultant_document.py",
     "developer-guide/saving-results/save-comparison-result-in-different-format/save_comparison_result_in_different_format.py",
+    "_index/quick-example.py",
     "product-overview/compare_documents.py",
     "product-overview/compare_protected_documents.py",
+    "agents-and-llm-integration/detect_changes.py",
 ]
 
 print_intro()
