@@ -35,13 +35,17 @@ GroupDocs.Comparison for Python via .NET supports a wide range of file formats, 
    cd ./GroupDocs.Comparison-for-Python-via-.NET/Examples
    ```
 
-4. **Install Package**: `groupdocs-comparison-net` 26.12.0 is not on PyPI yet. Download the platform-specific `.whl` file from the [GroupDocs Releases](https://releases.groupdocs.com/comparison/python-net/) website (`win_amd64`, `manylinux*_x86_64`, `macosx_*_arm64`, `macosx_*_x86_64`) and `groupdocs_shared_net-26.11.0-py3-none-any.whl` from PyPI into one folder, for example `wheels`, and install both from there:
+4. **Install Package**: install dependencies with pip:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+   Alternatively, download the platform-specific `.whl` file from the [GroupDocs Releases](https://releases.groupdocs.com/comparison/python-net/) website (`win_amd64`, `manylinux*_x86_64`, `macosx_*_arm64`, `macosx_*_x86_64`) and `groupdocs_shared_net-26.11.0-py3-none-any.whl` from PyPI into one folder, for example `wheels`, and install both from there:
 
    ```bash
    pip install --no-index --find-links ./wheels groupdocs-comparison-net
    ```
-
-   Once the version is on PyPI, install the dependencies with pip instead: `pip install -r requirements.txt`.
 
 5. **Configure License (Optional)**: `run_all_examples.py` applies a license automatically when the `GROUPDOCS_LIC_PATH` environment variable holds the absolute path of your `.lic` file.
 
@@ -57,7 +61,7 @@ GroupDocs.Comparison for Python via .NET supports a wide range of file formats, 
 
 ## Run with Docker
 
-The repository ships a `Dockerfile` that builds a Linux image with Python 3.13, the system packages the examples need (`libicu-dev`, `libfontconfig1`, `libgdiplus`, `ttf-mscorefonts-installer`), and the `groupdocs-comparison-net` package preinstalled. The image installs the package from PyPI, so it builds once `groupdocs-comparison-net` 26.12.0 is published there.
+The repository ships a `Dockerfile` that builds a Linux image with Python 3.13, the system packages the examples need (`libicu-dev`, `libfontconfig1`, `libgdiplus`, `ttf-mscorefonts-installer`), and the `groupdocs-comparison-net` package preinstalled.
 
 ```bash
 # Build the image
@@ -83,7 +87,7 @@ For on-demand documentation lookups, combine the bundled `AGENTS.md` with the Gr
 
 ## Continuous integration
 
-The `.github/workflows/` directory contains the CI matrix that runs the full example suite. Until `groupdocs-comparison-net` 26.12.0 is on PyPI it runs on demand only (Actions > Run Examples > Run workflow); after that, on every push. The matrix is reproducible locally via the `Dockerfile` above.
+The `.github/workflows/` directory contains the CI matrix that runs the full example suite on every push. The matrix is reproducible locally via the `Dockerfile` above.
 
 ## More Resources
 
